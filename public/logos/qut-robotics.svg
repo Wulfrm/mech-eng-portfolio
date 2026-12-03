@@ -1,0 +1,6 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="120" height="120" rx="12" fill="#1A69CC"/>
+  <circle cx="60" cy="50" r="20" stroke="white" stroke-width="3" fill="none"/>
+  <path d="M60 30V15M60 70V85M45 50H30M75 50H90" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  <text x="60" y="105" font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="white" text-anchor="middle">ROBOTICS</text>
+</svg>

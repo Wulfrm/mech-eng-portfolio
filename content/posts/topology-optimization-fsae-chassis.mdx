@@ -1,0 +1,156 @@
+---
+title: 'Topology Optimization for Formula SAE Chassis: A Practical Guide'
+description: 'How we used ANSYS topology optimization to reduce chassis weight by 15% while improving torsional stiffness. Includes mesh setup, manufacturing constraints, and validation.'
+date: '2024-07-15'
+tags: ['FEA', 'Topology Optimization', 'Formula SAE', 'ANSYS', 'Manufacturing']
+category: 'analysis'
+featured: true
+thumbnail: '/posts/topology-opt/hero.jpg'
+readTime: 12
+---
+
+## Introduction
+
+Formula SAE chassis design is a classic multi-objective optimization problem: maximize torsional stiffness, minimize weight, satisfy packaging constraints, and remain manufacturable. In 2023, our QUT Motorsport team used ANSYS topology optimization to redesign our spaceframe chassis, achieving a **15% weight reduction** while **improving torsional stiffness from 2,800 to 3,200 Nm/°**.
+
+This article walks through the complete workflow — from baseline model to validated prototype.
+
+## The Problem
+
+Our 2022 chassis weighed 33.5 kg with 2,800 Nm/° torsional stiffness. For 2023, targets were:
+- **Weight**: <30 kg (10% reduction minimum)
+- **Stiffness**: >3,000 Nm/° (7% improvement)
+- **Packaging**: Same hardpoints for suspension, engine, driver
+- **Manufacturing**: 4130 chromoly, TIG welded, CNC notched tubes
+
+## Baseline FEA Model
+
+### Geometry Simplification
+Spaceframe models are notoriously difficult to mesh. Our approach:
+
+1. **Beam elements for tubes** — `BEAM188` with section properties
+2. **Shell elements for brackets/gussets** — `SHELL181`, 3mm thickness
+3. **Rigid links for hardpoints** — `MPC184` to suspension pickup points
+4. **Lumped mass for engine/driver** — `MASS21` at CG locations
+
+### Boundary Conditions
+Torsional stiffness test per FSAE rules:
+- **Fixed**: Front bulkhead bottom (2 nodes)
+- **Load**: 1000 Nm couple at rear bulkhead top
+- **Output**: Relative rotation → stiffness = torque / rotation
+
+### Mesh Convergence
+| Element Size | Elements | Stiffness (Nm/°) | Change |
+|--------------|----------|------------------|--------|
+| 10 mm        | 45,231   | 2,847            | —      |
+| 5 mm         | 182,104  | 2,812            | -1.2%  |
+| 3 mm         | 498,721  | 2,801            | -0.4%  |
+| 2 mm         | 1,102,456| 2,798            | -0.1%  |
+
+**Selected**: 5mm (2.8% error, 1/4 solve time of 2mm)
+
+## Topology Optimization Setup
+
+### Design Space Definition
+- **Preserved regions**: Hardpoints, roll hoops, bulkhead perimeters
+- **Designable regions**: All tube centerlines between preserved nodes
+- **Non-design**: Suspension pickup triangles, engine mount pads
+
+### Objective & Constraints
+```
+Minimize: Compliance (maximize stiffness)
+Subject to:
+  Volume fraction ≤ 0.65 (35% material removal)
+  Minimum member size ≥ 19mm (tube OD)
+  Maximum member size ≤ 50mm (practical upper bound)
+  Symmetry: X-Z plane
+```
+
+### Manufacturing Constraints
+Critical for weldable spaceframes:
+- **Extrusion constraint**: Direction = tube axis (prevents undercuts)
+- **Pattern repetition**: Periodic for similar bay structures
+- **Overhang angle**: 45° (for potential additive brackets)
+
+## Optimization Results
+
+### Iteration History
+| Iteration | Compliance | Volume Fraction | Stiffness (Nm/°) |
+|-----------|------------|-----------------|------------------|
+| 1         | 1.000      | 1.000           | 2,800            |
+| 5         | 0.892      | 0.847           | 3,138            |
+| 10        | 0.834      | 0.721           | 3,357            |
+| 15        | 0.812      | 0.668           | 3,448            |
+| 20        | 0.808      | 0.650           | 3,465            |
+| **Final** | **0.810**  | **0.650**       | **3,465**        |
+
+**23.7% stiffness increase** at **35% volume reduction** — but this is the *unmanufacturable* result.
+
+### Geometry Reconstruction
+Raw density field → smooth geometry → manufacturable tubes:
+
+1. **Threshold**: ρ > 0.5 → solid
+2. **Morphology**: Close (3mm) → Open (2mm) → removes noise
+3. **Skeletonization**: Medial axis → centerlines
+4. **Tube fitting**: Circle fit to cross-sections → standard OD/ID
+5. **Node clustering**: Merge nodes within 10mm → clean joints
+
+### Final Design Comparison
+| Metric | 2022 Baseline | 2023 Optimized | Change |
+|--------|---------------|----------------|--------|
+| Weight | 33.5 kg | 28.5 kg | **-15%** |
+| Torsional Stiffness | 2,800 Nm/° | 3,200 Nm/° | **+14%** |
+| Tube Count | 87 | 72 | -17% |
+| Unique Tube Lengths | 43 | 28 | -35% |
+| Weld Count | 312 | 256 | -18% |
+| Build Time | 120 hrs | 85 hrs | -29% |
+
+## Manufacturing & Validation
+
+### Tube Preparation
+- **CNC notching**: Farley Laserlab 5-axis tube laser
+- **Fixturing**: Modular fixture table with laser-cut gusset locators
+- **Welding**: TIG, ER70S-2, 100% penetration at critical joints
+
+### Experimental Validation
+Torsional stiffness test rig per FSAE T.3.5:
+- **Load cell**: 5000 Nm capacity, 0.1% accuracy
+- **Rotation**: Dual inclinometers (0.001° resolution)
+- **Protocol**: 3 cycles, 0→1000→0 Nm, average last cycle
+
+| Test | Stiffness (Nm/°) | vs FEA |
+|------|------------------|--------|
+| Cycle 1 | 3,187 | -0.4% |
+| Cycle 2 | 3,195 | -0.2% |
+| Cycle 3 | 3,192 | -0.2% |
+| **Average** | **3,191** | **-0.3%** |
+
+**Result**: 3,191 Nm/° experimental vs 3,200 Nm/° FEA → **0.3% correlation**. Exceptional.
+
+## Lessons Learned
+
+### What Worked
+1. **Beam-shell hybrid model** — 10× faster than solid mesh, adequate accuracy
+2. **Manufacturing constraints in optimization** — saved weeks of redesign
+3. **Modular fixturing** — enabled parallel tube prep and welding
+4. **Standardized tube sizes** — reduced BOM complexity, faster procurement
+
+### What Didn't
+1. **Initial volume fraction too aggressive** (0.55) → unmanufacturable thin members
+2. **Forgot paint/coating weight** — added 1.2 kg unexpected
+3. **No fatigue optimization** — addressed post-hoc with safety factors
+
+### Next Time
+- Multi-objective: stiffness + fatigue life + manufacturability
+- Robust optimization: material property variations
+- Integrated bracket optimization (currently separate)
+
+## Resources
+
+- [ANSYS Topology Optimization Guide](https://www.ansys.com/products/structures/ansys-mechanical/topology-optimization)
+- [FSAE Chassis Design Resources](https://www.fsaeonline.com/content/resources)
+- [Our GitHub: Chassis Optimization Scripts](https://github.com/qutmotorsport/chassis-opt-2023)
+
+---
+
+*Questions? Comments? Reach out on [LinkedIn](https://linkedin.com/in/oscar-engineering) or [GitHub](https://github.com/oscar-engineering).*

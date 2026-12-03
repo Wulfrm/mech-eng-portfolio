@@ -1,0 +1,16 @@
+<svg width="800" height="450" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="450" fill="#E8F0FA"/>
+  <g stroke="#1A69CC" stroke-width="2" fill="none">
+    <rect x="100" y="125" width="150" height="150" rx="8"/>
+    <rect x="325" y="125" width="150" height="150" rx="8"/>
+    <rect x="550" y="125" width="150" height="150" rx="8"/>
+    <circle cx="175" cy="200" r="30" stroke-dasharray="8 4"/>
+    <circle cx="400" cy="200" r="30" stroke-dasharray="8 4"/>
+    <circle cx="625" cy="200" r="30" stroke-dasharray="8 4"/>
+    <path d="M175 200 L400 200 L625 200" stroke-dasharray="8 4"/>
+    <path d="M175 200 L175 320" stroke-dasharray="8 4"/>
+    <path d="M400 200 L400 320" stroke-dasharray="8 4"/>
+    <path d="M625 200 L625 320" stroke-dasharray="8 4"/>
+  </g>
+  <text x="400" y="380" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#1A69CC" text-anchor="middle" opacity="0.6">Project Thumbnail Placeholder</text>
+</svg>

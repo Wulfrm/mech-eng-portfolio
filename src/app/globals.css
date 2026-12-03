@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-space-grotesk: 'Space Grotesk', system-ui, sans-serif;
+    --font-jetbrains-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --background: 250 250 250;
+    --foreground: 24 24 27;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 18 18 19;
+    --foreground: 250 250 250;
+  }
+
+  * {
+    @apply border-qut-neutral-200 dark:border-qut-neutral-800;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-qut-neutral-900 dark:bg-qut-neutral-950 dark:text-qut-neutral-50 font-body antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40L40 0M40 40L0 0' stroke='rgb(26 105 204 / 0.02)' stroke-width='0.5'/%3E%3C/svg%3E");
+  }
+
+  .dark body {
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40L40 0M40 40L0 0' stroke='rgb(14 165 233 / 0.03)' stroke-width='0.5'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    @apply bg-qut-blue-500/30 text-qut-blue-900 dark:text-qut-blue-100;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-qut-neutral-300 dark:bg-qut-neutral-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-qut-blue-400 dark:bg-qut-blue-500;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24 xl:py-28;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-qut-blue-600 via-qut-blue-500 to-qut-green-500 bg-clip-text text-transparent;
+  }
+
+  .card-base {
+    @apply bg-white/80 dark:bg-qut-neutral-900/80 backdrop-blur-sm border border-qut-neutral-200/50 dark:border-qut-neutral-800/50 rounded-xl transition-all duration-300 hover:border-qut-blue-300/50 dark:hover:border-qut-blue-700/50 hover:shadow-lg hover:shadow-qut-blue-500/5 dark:hover:shadow-qut-blue-900/10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-qut-blue-600 text-white font-medium rounded-lg transition-all duration-200 hover:bg-qut-blue-700 hover:shadow-lg hover:shadow-qut-blue-500/25 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-qut-blue-500 focus:ring-offset-2 dark:focus:ring-offset-qut-neutral-950;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent border-2 border-qut-blue-600 text-qut-blue-600 font-medium rounded-lg transition-all duration-200 hover:bg-qut-blue-50 dark:hover:bg-qut-blue-900/20 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-qut-blue-500 focus:ring-offset-2 dark:focus:ring-offset-qut-neutral-950;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-qut-neutral-600 dark:text-qut-neutral-400 font-medium rounded-lg transition-all duration-200 hover:text-qut-blue-600 dark:hover:text-qut-blue-400 hover:bg-qut-neutral-100 dark:hover:bg-qut-neutral-800 active:scale-[0.98];
+  }
+
+  .tag {
+    @apply inline-flex items-center px-3 py-1 text-xs font-medium rounded-full bg-qut-neutral-100 dark:bg-qut-neutral-800 text-qut-neutral-700 dark:text-qut-neutral-300 border border-qut-neutral-200 dark:border-qut-neutral-700;
+  }
+
+  .tag-blue {
+    @apply bg-qut-blue-50 dark:bg-qut-blue-900/30 text-qut-blue-700 dark:text-qut-blue-300 border-qut-blue-200 dark:border-qut-blue-800;
+  }
+
+  .tag-green {
+    @apply bg-qut-green-50 dark:bg-qut-green-900/30 text-qut-green-700 dark:text-qut-green-300 border-qut-green-200 dark:border-qut-green-800;
+  }
+
+  .tag-orange {
+    @apply bg-orange-50 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800;
+  }
+
+  .tag-purple {
+    @apply bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800;
+  }
+
+  .interaction-icon {
+    @apply w-5 h-5 transition-transform duration-200;
+  }
+
+  .interaction-icon:hover {
+    @apply scale-110;
+  }
+
+  .interaction-icon:active {
+    @apply scale-95;
+  }
+}
+
+@layer utilities {
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+
+  .perspective-1000 { perspective: 1000px; }
+  .preserve-3d { transform-style: preserve-3d; }
+
+  .text-gradient-qut {
+    @apply bg-gradient-to-r from-qut-blue-600 to-qut-green-500 bg-clip-text text-transparent;
+  }
+
+  .border-gradient-qut {
+    @apply relative before:absolute before:inset-0 before:rounded-xl before:bg-gradient-to-r before:from-qut-blue-500 before:to-qut-green-500 before:-z-10 before:opacity-0 hover:before:opacity-100 transition-opacity duration-300;
+  }
+}
+
+@layer base {
+  @font-face {
+    font-family: 'Space Grotesk';
+    font-weight: 300 700;
+    font-display: swap;
+    src: url('https://fonts.gstatic.com/s/spacegrotesk/v20/VdGHAYiaXLs2oTErFkYdU2zD8yRO.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-weight: 300 700;
+    font-display: swap;
+    src: url('https://fonts.gstatic.com/s/jetbrainsmono/v23/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKg.woff2') format('woff2');
+  }
+}
+
+.prose {
+  @apply text-qut-neutral-700 dark:text-qut-neutral-300 max-w-none;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  @apply text-qut-neutral-900 dark:text-qut-neutral-50 font-display font-semibold;
+}
+
+.prose code {
+  @apply bg-qut-neutral-100 dark:bg-qut-neutral-800 text-qut-blue-600 dark:text-qut-blue-400 px-1.5 py-0.5 rounded text-sm font-mono;
+}
+
+.prose pre {
+  @apply bg-qut-neutral-950 dark:bg-qut-neutral-950 border border-qut-neutral-800 dark:border-qut-neutral-700;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0 text-qut-neutral-100 dark:text-qut-neutral-100;
+}
+
+.prose a {
+  @apply text-qut-blue-600 dark:text-qut-blue-400 underline underline-offset-2 hover:text-qut-blue-700 dark:hover:text-qut-blue-300 transition-colors;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-qut-blue-500 pl-4 italic text-qut-neutral-600 dark:text-qut-neutral-400 bg-qut-blue-50/30 dark:bg-qut-blue-900/10 rounded-r-lg py-2;
+}
+
+.prose img {
+  @apply rounded-xl shadow-lg;
+}
+
+.prose table {
+  @apply w-full border-collapse;
+}
+
+.prose th, .prose td {
+  @apply border border-qut-neutral-200 dark:border-qut-neutral-700 px-4 py-2 text-left;
+}
+
+.prose th {
+  @apply bg-qut-neutral-100 dark:bg-qut-neutral-800 font-semibold;
+}

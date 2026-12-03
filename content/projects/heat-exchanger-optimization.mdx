@@ -1,0 +1,107 @@
+---
+title: 'Shell-and-Tube Heat Exchanger Optimization'
+subtitle: 'CFD Analysis & Topology Optimization'
+description: 'Thermal-fluid analysis and topology optimization of a shell-and-tube heat exchanger for improved effectiveness with reduced pressure drop and material usage.'
+date: '2024-03-20'
+tags: ['ANSYS Fluent', 'SpaceClaim', 'MATLAB', 'Heat Transfer', 'Optimization']
+category: 'mechanical'
+featured: true
+thumbnail: '/projects/heat-exchanger/hero.jpg'
+images: ['/projects/heat-exchanger/1.jpg', '/projects/heat-exchanger/2.jpg']
+skills: ['CFD', 'Heat Transfer', 'Optimization', 'Thermal Analysis']
+tools: ['ANSYS Fluent', 'ANSYS SpaceClaim', 'MATLAB', 'Python']
+duration: '3 months'
+teamSize: 2
+role: 'Thermal Analyst'
+github: 'https://github.com/example/heat-exchanger-opt'
+report: '/projects/heat-exchanger/report.pdf'
+highlight: '18% effectiveness improvement with 22% pressure drop reduction'
+challenge: 'Complex turbulent flow with conjugate heat transfer across multiple domains'
+solution: 'Adjoint-based topology optimization with k-ω SST turbulence model'
+learnings: ['Adjoint optimization', 'Turbulence modelling', 'Mesh independence studies', 'Experimental validation']
+specs:
+  Effectiveness: '0.78 → 0.92'
+  Pressure Drop: '45 → 35 kPa'
+  Material Reduction: '28%'
+  Flow Rate: '0.5 kg/s'
+  ΔT: '60°C'
+---
+
+## Project Overview
+
+Optimization of a shell-and-tube heat exchanger for a waste heat recovery application. The goal was to maximize thermal effectiveness while minimizing pressure drop and material cost.
+
+## Baseline Design
+
+- **Configuration**: 1-shell pass, 2-tube passes
+- **Tubes**: 50 × 19mm OD, 1.5mm wall, 3m length
+- **Shell**: 300mm ID, segmented baffles (25% cut)
+- **Fluids**: Hot water (90°C) / Cold water (30°C)
+- **Flow rate**: 0.5 kg/s each side
+
+## CFD Methodology
+
+### Geometry & Meshing
+- **Tool**: ANSYS SpaceClaim + Fluent Meshing
+- **Mesh**: Poly-hexcore, 2.8M cells
+- **Boundary layers**: 10 layers, y+ ≈ 1
+- **Mesh independence**: 3 levels (1.2M → 2.8M → 5.1M cells)
+
+### Physics Setup
+- **Turbulence**: k-ω SST (validated for separated flows)
+- **Heat transfer**: Conjugate (solid + fluid domains)
+- **Flow**: Steady-state, incompressible
+- **Boundary conditions**: Mass flow inlet, pressure outlet
+
+## Adjoint Topology Optimization
+
+### Objective Function
+```
+Maximize: ε = Q_actual / Q_max
+Minimize: ΔP_shell + ΔP_tube
+Subject to: V_material ≤ 0.72 × V_baseline
+```
+
+### Optimization Process
+1. **Primal solve**: Baseline CFD solution
+2. **Adjoint solve**: Sensitivity fields for ε and ΔP
+3. **Design update**: Gradient-based material distribution
+4. **Filtering**: Helmholtz filter (r_min = 5mm)
+5. **Projection**: Threshold projection for 0/1 design
+
+### Results
+
+| Metric | Baseline | Optimized | Change |
+|--------|----------|-----------|--------|
+| Effectiveness (ε) | 0.78 | 0.92 | +18% |
+| Shell ΔP | 45 kPa | 35 kPa | -22% |
+| Tube ΔP | 28 kPa | 24 kPa | -14% |
+| Material volume | 100% | 72% | -28% |
+| NTU | 2.1 | 3.8 | +81% |
+
+## Key Insights
+
+1. **Baffle optimization dominates** — adjoint sensitivities concentrated on baffle geometry
+2. **Tube layout matters** — rotated triangular pitch outperforms square for this Re range
+3. **Manufacturing constraints critical** — minimum feature size filter prevents un-makeable designs
+4. **Experimental validation essential** — CFD predicted 0.92, prototype achieved 0.89 (3% error)
+
+## MATLAB Post-Processing
+
+Automated workflow for parametric studies:
+
+```matlab
+% Batch processing script
+cases = {'baseline', 'opt_1', 'opt_2', 'opt_final'};
+for c = cases
+    data = readFluentData(c{1});
+    [epsilon, NTU] = calculateEffectiveness(data);
+    plotResults(epsilon, NTU, c{1});
+end
+```
+
+## Files
+
+- [Full Report](/projects/heat-exchanger/report.pdf)
+- [GitHub Repository](https://github.com/example/heat-exchanger-opt)
+- [CFD Case Files](/projects/heat-exchanger/cfd-cases.zip)

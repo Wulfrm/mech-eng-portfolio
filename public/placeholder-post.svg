@@ -1,0 +1,13 @@
+<svg width="800" height="450" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="450" fill="#F0FDF4"/>
+  <g stroke="#22C55E" stroke-width="2" fill="none">
+    <rect x="100" y="75" width="600" height="300" rx="12"/>
+    <path d="M140 140 L380 140" stroke-dasharray="12 6"/>
+    <path d="M140 190 L500 190" stroke-dasharray="12 6"/>
+    <path d="M140 240 L420 240" stroke-dasharray="12 6"/>
+    <path d="M140 290 L460 290" stroke-dasharray="12 6"/>
+    <circle cx="380" cy="340" r="20" fill="#22C55E" opacity="0.3"/>
+    <path d="M370 335 L380 345 L395 330" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="400" y="390" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#22C55E" text-anchor="middle" opacity="0.6">Article Thumbnail Placeholder</text>
+</svg>

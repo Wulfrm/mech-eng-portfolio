@@ -1,0 +1,11 @@
+# Robots.txt for Oscar's Mechanical Engineering Portfolio
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://oscar-portfolio.vercel.app/sitemap.xml
+
+# Disallow private/admin paths
+Disallow: /api/
+Disallow: /_next/
+Disallow: /*.json$

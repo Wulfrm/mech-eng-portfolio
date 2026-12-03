@@ -1,0 +1,107 @@
+---
+title: '6-DOF Robotic Arm'
+subtitle: 'Design, Analysis & Control'
+description: 'A complete 6-degree-of-freedom robotic arm designed from concept to working prototype. Includes kinematic modelling, FEA validation, and ROS-based control system.'
+date: '2024-08-15'
+updated: '2024-09-01'
+tags: ['SolidWorks', 'ANSYS', 'ROS2', 'Python', 'C++', 'Control Systems']
+category: 'mechatronics'
+featured: true
+thumbnail: '/projects/robotic-arm/hero.jpg'
+images: ['/projects/robotic-arm/1.jpg', '/projects/robotic-arm/2.jpg', '/projects/robotic-arm/3.jpg']
+skills: ['Mechanical Design', 'Finite Element Analysis', 'Robotics', 'Control Theory', 'Manufacturing']
+tools: ['SolidWorks', 'ANSYS Mechanical', 'ROS2', 'Arduino', 'CNC', '3D Printing']
+duration: '6 months'
+teamSize: 3
+role: 'Lead Mechanical Designer'
+github: 'https://github.com/example/robotic-arm'
+demo: 'https://example.com/robotic-arm-demo'
+report: '/projects/robotic-arm/report.pdf'
+highlight: 'Achieved 0.1mm repeatability at end-effector under 2kg payload'
+challenge: 'Balancing structural stiffness with weight constraints while maintaining workspace requirements'
+solution: 'Topology optimization reduced link weight by 34% while maintaining safety factor >3.5'
+learnings: ['Topology optimization workflow', 'ROS2 control pipeline', 'CNC machining tolerances', 'System integration challenges']
+specs:
+  DOF: 6
+  Payload: '2 kg'
+  Reach: '850 mm'
+  Repeatability: '±0.1 mm'
+  Weight: '12.5 kg'
+  Max Speed: '2 m/s'
+---
+
+## Project Overview
+
+This capstone project involved the complete design, analysis, and fabrication of a 6-degree-of-freedom robotic arm suitable for light industrial and educational applications. The project spanned mechanical design, finite element analysis, control system implementation, and physical manufacturing.
+
+## Mechanical Design
+
+The arm uses a serial kinematic chain with 6 revolute joints, providing a spherical workspace of 850mm radius. Key design decisions:
+
+- **Link topology optimization**: ANSYS topology optimization reduced material by 34% while maintaining safety factors >3.5
+- **Harmonic drive integration**: Joints 1-3 use harmonic drives for zero-backlash, high torque density
+- **Cable management**: Internal routing through hollow link structures
+- **Modular wrist**: Joints 4-6 designed as swappable module for different end-effectors
+
+### Kinematic Modelling
+
+Forward and inverse kinematics implemented using modified Denavit-Hartenberg parameters:
+
+```python
+# DH Parameters (mm, deg)
+dh_params = [
+    [0,     0,     340,   0],      # Joint 1: Base rotation
+    [0,     90,    0,     0],      # Joint 2: Shoulder
+    [425,   0,     0,     0],      # Joint 3: Elbow
+    [0,    -90,    0,     0],      # Joint 4: Wrist 1
+    [0,     90,    0,     0],      # Joint 5: Wrist 2
+    [0,     0,     80,    0],      # Joint 6: Wrist 3
+]
+```
+
+## Finite Element Analysis
+
+Static and modal analysis performed in ANSYS Mechanical:
+
+- **Static loads**: 2kg payload at max reach → max stress 142 MPa (SF 3.8)
+- **Modal analysis**: First natural frequency 42 Hz (well above control bandwidth)
+- **Thermal**: 40°C operating temp → negligible thermal deformation
+
+## Control System
+
+ROS 2 Humble with `ros2_control` framework:
+
+- **Hardware interface**: Custom `SystemInterface` for Arduino Due + stepper drivers
+- **Controllers**: `JointTrajectoryController` for position, `ForwardCommandController` for velocity
+- **Trajectory generation**: `trapezoidal` and `cubic` profiles via `trajectory_msgs`
+- **Simulation**: Gazebo + MoveIt 2 for planning validation
+
+## Manufacturing
+
+- **Links**: CNC machined 6061-T6 aluminium (3-axis + 5-axis for complex pockets)
+- **Wrist module**: SLS printed PA12 (weight savings, complex geometry)
+- **Fasteners**: M5/M6 socket head, dowel pins for alignment
+- **Assembly**: Custom welding fixtures for base frame
+
+## Results
+
+| Metric | Target | Achieved |
+|--------|--------|----------|
+| Repeatability | ±0.1 mm | ±0.08 mm |
+| Payload | 2 kg | 2.5 kg (tested) |
+| Reach | 850 mm | 850 mm |
+| Weight | <15 kg | 12.5 kg |
+| Build cost | <$3000 | $2,847 |
+
+## Lessons Learned
+
+1. **Topology optimization requires manufacturing constraints** — early designs had un-machineable features
+2. **Cable routing is harder than it looks** — allocate 20% more internal volume than calculated
+3. **ROS 2 control pipeline has steep learning curve** — invest time in hardware interface testing early
+4. **Integration is 50% of the project** — mechanical, electrical, software must be developed in parallel
+
+## Future Work
+
+- Force/torque sensor integration for compliant control
+- Vision-based object detection and grasping
+- Digital twin for predictive maintenance
